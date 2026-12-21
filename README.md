@@ -40,4 +40,8 @@ dotnet run --project src/SmartSwitchRepair.App
 | `tests` | Automated tests |
 | `packaging` | Builds the release zip |
 
+## License
+
+[MIT](LICENSE): free to use, change and share.
+
 Not affiliated with or endorsed by Samsung.
