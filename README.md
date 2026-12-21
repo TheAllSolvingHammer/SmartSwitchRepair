@@ -2,7 +2,7 @@
 
 Repairs a Samsung Smart Switch backup that fails at **"decrypting"** when you restore it from a USB drive or SD card.
 
-> **Work in progress.** The command line version works, but there is no app or download yet. The method has worked on one real backup; the current version's output has not been restored on a phone yet.
+> **Work in progress.** The app and the command line version work, but there is no download yet. The method has worked on one real backup; the current version's output has not been restored on a phone yet.
 
 ## The problem
 
@@ -26,10 +26,12 @@ Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then run:
 
 ```
 dotnet test SmartSwitchRepair.slnx
-dotnet run --project src/SmartSwitchRepair.Cli -- help
+dotnet run --project src/SmartSwitchRepair.App
 ```
 
 ## Command line
+
+Start it with `dotnet run --project src/SmartSwitchRepair.Cli -- help`.
 
 ```
 ssrepair check SmartSwitchBackup.enc
