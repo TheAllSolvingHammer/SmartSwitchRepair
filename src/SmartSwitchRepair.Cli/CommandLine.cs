@@ -1,3 +1,4 @@
+using SmartSwitchRepair.Core.Explanations;
 using SmartSwitchRepair.Core.Inspection;
 using SmartSwitchRepair.Core.Logs;
 using SmartSwitchRepair.Core.Repair;
@@ -42,7 +43,7 @@ public sealed class CommandLine(TextReader input, TextWriter output, TextWriter 
     {
         var result = IndexInspector.InspectFile(index);
 
-        output.WriteLine(Messages.Describe(result.Condition));
+        output.WriteLine(Explanation.Describe(result.Condition));
 
         foreach (var range in result.ZeroRanges)
         {
@@ -77,7 +78,7 @@ public sealed class CommandLine(TextReader input, TextWriter output, TextWriter 
         var result = await new FileRepairer(new IndexRepairer())
             .RepairAsync(index, backup, files.Index, cancellation);
 
-        output.WriteLine(Messages.Describe(result));
+        output.WriteLine(Explanation.Describe(result));
 
         if (result.Status != FileRepairStatus.Written)
         {
@@ -107,7 +108,7 @@ public sealed class CommandLine(TextReader input, TextWriter output, TextWriter 
     {
         var result = await BugReportScanner.ScanFileAsync(log, cancellation);
 
-        output.WriteLine(Messages.Describe(result));
+        output.WriteLine(Explanation.Describe(result));
 
         return result.Verdict switch
         {

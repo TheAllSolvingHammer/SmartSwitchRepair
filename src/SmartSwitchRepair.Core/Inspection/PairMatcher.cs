@@ -6,6 +6,15 @@ public static class PairMatcher
     private const int BlockSize = IndexInspector.BlockSize;
     private const int MinComparedBlocks = 2;
 
+    public static PairCondition MatchFiles(string encryptedPath, string backupPath)
+    {
+        var padding = new FileInfo(encryptedPath).Length - BlockSize - new FileInfo(backupPath).Length;
+
+        return padding is < 1 or > BlockSize || IndexInspector.IsTooLarge(encryptedPath)
+            ? PairCondition.DifferentLength
+            : Match(File.ReadAllBytes(encryptedPath), File.ReadAllBytes(backupPath));
+    }
+
     public static PairCondition Match(ReadOnlySpan<byte> encrypted, ReadOnlySpan<byte> backup)
     {
         var inspection = IndexInspector.Inspect(encrypted);
