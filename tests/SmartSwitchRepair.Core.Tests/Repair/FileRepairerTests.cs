@@ -99,6 +99,18 @@ public sealed class FileRepairerTests : IDisposable
         Assert.Single(Directory.GetFiles(_outputFolder));
     }
 
+    [Fact]
+    public async Task Writing_below_a_backup_folder_is_refused()
+    {
+        var folder = Path.GetDirectoryName(_encryptedPath)!;
+        File.WriteAllText(Path.Combine(folder, "SmartSwitchBackupInf.bk"), "");
+
+        var result = await RepairAsync(Path.Combine(folder, "new", "deeper", "SmartSwitchBackup.enc"));
+
+        Assert.Equal(FileRepairStatus.OutputInBackupFolder, result.Status);
+        Assert.Empty(Directory.GetDirectories(folder));
+    }
+
     [Theory]
     [InlineData(DamageScenario.None)]
     [InlineData(DamageScenario.CrossesIntoNextCategory)]

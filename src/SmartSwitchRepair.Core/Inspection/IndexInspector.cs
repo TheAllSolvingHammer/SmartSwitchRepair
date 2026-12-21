@@ -18,6 +18,8 @@ public static class IndexInspector
             : NotAnIndex(length);
     }
 
+    public static bool IsTooLarge(string path) => new FileInfo(path).Length > DefaultMaxFileLength;
+
     public static IndexInspection Inspect(ReadOnlySpan<byte> encrypted)
     {
         if (!HasIndexLength(encrypted.Length))

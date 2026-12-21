@@ -25,13 +25,13 @@ public sealed class FileRepairer(IndexRepairer repairer)
             return new FileRepairResult(FileRepairStatus.OutputExists);
         }
 
-        if (File.Exists(Path.Combine(folder, BackupInfoFile))
+        if (IsInsideBackup(folder)
             || File.Exists(Path.Combine(folder, Path.GetFileName(encryptedPath))))
         {
             return new FileRepairResult(FileRepairStatus.OutputInBackupFolder);
         }
 
-        if (IsTooLarge(encryptedPath) || IsTooLarge(backupPath))
+        if (IndexInspector.IsTooLarge(encryptedPath) || IndexInspector.IsTooLarge(backupPath))
         {
             return new FileRepairResult(FileRepairStatus.NotRepaired, new RepairResult(RepairStatus.NotAnIndex));
         }
@@ -81,7 +81,18 @@ public sealed class FileRepairer(IndexRepairer repairer)
             Path.TrimEndingDirectorySeparator(second),
             StringComparison.OrdinalIgnoreCase);
 
-    private static bool IsTooLarge(string path) => new FileInfo(path).Length > IndexInspector.DefaultMaxFileLength;
+    private static bool IsInsideBackup(string folder)
+    {
+        for (var parent = folder; parent is not null; parent = Path.GetDirectoryName(parent))
+        {
+            if (File.Exists(Path.Combine(parent, BackupInfoFile)))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     private static string Hash(byte[] content) => Convert.ToHexStringLower(SHA256.HashData(content));
 
