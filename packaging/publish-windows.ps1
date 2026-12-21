@@ -12,7 +12,9 @@ $zip = Join-Path $Output "SmartSwitchRepair-$version-win-x64.zip"
 dotnet publish $project -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o $build
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Compress-Archive -Path (Join-Path $build 'SmartSwitchRepair.exe') -DestinationPath $zip -Force
+& "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $build SmartSwitchRepair.exe
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
 $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
 Set-Content -Path "$zip.sha256" -Value "$hash  $(Split-Path $zip -Leaf)" -Encoding ascii
 Write-Output $zip
