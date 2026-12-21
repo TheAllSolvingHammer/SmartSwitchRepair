@@ -1,8 +1,9 @@
 using System.Text;
 using System.Text.Json;
+using SmartSwitchRepair.TestData;
 using Xunit;
 
-namespace SmartSwitchRepair.Core.Tests.Synthetic;
+namespace SmartSwitchRepair.Core.Tests.Repair;
 
 /// <summary>Decrypts a repaired index and compares it with the original.</summary>
 public static class RepairedIndexAssert

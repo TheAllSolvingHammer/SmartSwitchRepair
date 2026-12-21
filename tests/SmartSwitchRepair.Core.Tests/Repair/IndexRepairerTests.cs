@@ -1,5 +1,5 @@
 using SmartSwitchRepair.Core.Repair;
-using SmartSwitchRepair.Core.Tests.Synthetic;
+using SmartSwitchRepair.TestData;
 using Xunit;
 
 namespace SmartSwitchRepair.Core.Tests.Repair;

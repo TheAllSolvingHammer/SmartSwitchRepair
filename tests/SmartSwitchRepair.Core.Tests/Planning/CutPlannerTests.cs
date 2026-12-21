@@ -2,7 +2,8 @@ using SmartSwitchRepair.Core.Inspection;
 using SmartSwitchRepair.Core.Planning;
 using SmartSwitchRepair.Core.Repair;
 using SmartSwitchRepair.Core.Structure;
-using SmartSwitchRepair.Core.Tests.Synthetic;
+using SmartSwitchRepair.Core.Tests.Repair;
+using SmartSwitchRepair.TestData;
 using Xunit;
 
 namespace SmartSwitchRepair.Core.Tests.Planning;

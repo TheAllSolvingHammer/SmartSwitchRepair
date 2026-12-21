@@ -1,4 +1,4 @@
-namespace SmartSwitchRepair.Core.Tests.Synthetic;
+namespace SmartSwitchRepair.TestData;
 
 /// <summary>The kinds of damage used in tests.</summary>
 public enum DamageScenario

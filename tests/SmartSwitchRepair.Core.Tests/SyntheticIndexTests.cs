@@ -1,7 +1,8 @@
 using System.Text.Json;
+using SmartSwitchRepair.TestData;
 using Xunit;
 
-namespace SmartSwitchRepair.Core.Tests.Synthetic;
+namespace SmartSwitchRepair.Core.Tests;
 
 /// <summary>Tests the made-up backups themselves.</summary>
 public sealed class SyntheticIndexTests

@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using SmartSwitchRepair.Core.Inspection;
 
-namespace SmartSwitchRepair.Core.Tests.Synthetic;
+namespace SmartSwitchRepair.TestData;
 
 /// <summary>A made-up index, its encrypted file and its .backup.</summary>
 public sealed record SyntheticIndex(

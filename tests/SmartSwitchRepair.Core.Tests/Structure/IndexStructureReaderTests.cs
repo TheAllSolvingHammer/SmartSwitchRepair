@@ -1,7 +1,7 @@
 using System.Text;
 using SmartSwitchRepair.Core.Inspection;
 using SmartSwitchRepair.Core.Structure;
-using SmartSwitchRepair.Core.Tests.Synthetic;
+using SmartSwitchRepair.TestData;
 using Xunit;
 
 namespace SmartSwitchRepair.Core.Tests.Structure;

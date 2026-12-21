@@ -1,7 +1,7 @@
 using System.Text;
 using SmartSwitchRepair.Core.Inspection;
 
-namespace SmartSwitchRepair.Core.Tests.Synthetic;
+namespace SmartSwitchRepair.TestData;
 
 /// <summary>Builds a damaged index for each scenario.</summary>
 public static class DamageScenarios
