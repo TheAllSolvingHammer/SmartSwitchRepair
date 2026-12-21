@@ -5,6 +5,7 @@ using Xunit;
 
 namespace SmartSwitchRepair.App.Tests;
 
+/// <summary>Tests the main window.</summary>
 public sealed class MainWindowTests
 {
     [AvaloniaFact]

@@ -2,6 +2,7 @@ using Avalonia;
 
 namespace SmartSwitchRepair.App;
 
+/// <summary>Starts the desktop app.</summary>
 public static class Program
 {
     [STAThread]

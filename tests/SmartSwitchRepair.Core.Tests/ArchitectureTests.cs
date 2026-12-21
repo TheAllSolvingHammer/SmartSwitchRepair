@@ -3,6 +3,7 @@ using Xunit;
 
 namespace SmartSwitchRepair.Core.Tests;
 
+/// <summary>Keeps Core free of outside dependencies.</summary>
 public sealed class ArchitectureTests
 {
     [Fact]

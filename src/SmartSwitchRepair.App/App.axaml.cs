@@ -6,6 +6,7 @@ using SmartSwitchRepair.App.Views;
 
 namespace SmartSwitchRepair.App;
 
+/// <summary>Sets up the app and opens the main window.</summary>
 public sealed class App : Application
 {
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
