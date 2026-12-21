@@ -1,7 +1,6 @@
-using System.Text;
-using System.Text.Json;
 using SmartSwitchRepair.Core.Inspection;
 using SmartSwitchRepair.Core.Planning;
+using SmartSwitchRepair.Core.Repair;
 using SmartSwitchRepair.Core.Structure;
 using SmartSwitchRepair.Core.Tests.Synthetic;
 using Xunit;
@@ -99,55 +98,7 @@ public sealed class CutPlannerTests
         return CutPlanner.Plan(index.Encrypted, index.Backup, IndexStructureReader.Read(index.Backup, damaged), damaged);
     }
 
-    private static void AssertCorrect(SyntheticIndex index, CutPlan plan)
-    {
-        var repaired = SyntheticIndex.Decrypt(Apply(index.Encrypted, plan.Cuts));
-        using var before = JsonDocument.Parse(index.OriginalPlaintext);
-        using var after = JsonDocument.Parse(Encoding.UTF8.GetString(repaired));
-        var originals = Categories(before);
-        var results = Categories(after);
-        var joined = 0;
-
-        Assert.Equal(originals.Select(TypeOf), results.Select(TypeOf));
-
-        foreach (var (original, result) in originals.Zip(results))
-        {
-            var known = EntriesOf(original).Select(entry => entry.GetRawText()).ToHashSet();
-
-            foreach (var entry in EntriesOf(result).Where(entry => !known.Contains(entry.GetRawText())))
-            {
-                var names = entry.EnumerateObject().Select(field => field.Name).ToList();
-
-                Assert.Equal(TypeOf(original), entry.GetProperty("CategoryType").GetString());
-                Assert.Equal(5, names.Count);
-                Assert.Equal(5, names.Distinct().Count());
-                joined++;
-            }
-        }
-
-        Assert.Equal(plan.Cuts.Count, joined);
-    }
-
-    private static byte[] Apply(byte[] encrypted, IReadOnlyList<Cut> cuts)
-    {
-        var output = new List<byte>();
-        var position = 0;
-
-        foreach (var cut in cuts)
-        {
-            output.AddRange(encrypted[position..(cut.KeepUntil + 16)]);
-            position = cut.ResumeAt + 16;
-        }
-
-        output.AddRange(encrypted[position..]);
-        return [.. output];
-    }
-
-    private static List<JsonElement> Categories(JsonDocument json) =>
-        [.. json.RootElement.GetProperty("IsApp").EnumerateArray()];
-
-    private static string? TypeOf(JsonElement category) => category.GetProperty("Type").GetString();
-
-    private static JsonElement.ArrayEnumerator EntriesOf(JsonElement category) =>
-        category.GetProperty("ListFileInfo").EnumerateArray();
+    private static void AssertCorrect(SyntheticIndex index, CutPlan plan) =>
+        RepairedIndexAssert.IsCorrect(
+            index, IndexBuilder.Build(index.Encrypted, index.Backup, plan.Cuts).Encrypted, plan.Cuts.Count);
 }
