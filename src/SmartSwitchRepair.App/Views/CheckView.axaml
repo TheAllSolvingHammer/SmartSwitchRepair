@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SmartSwitchRepair.App.ViewModels"
+             x:Class="SmartSwitchRepair.App.Views.CheckView"
+             x:DataType="vm:CheckViewModel">
+  <StackPanel Spacing="12">
+    <TextBlock Classes="heading" Text="Check the backup" />
+    <TextBlock Text="For Smart Switch backups on a USB drive or SD card that stop at &quot;decrypting&quot;. Choose the backup folder: the one that contains SmartSwitchBackup.enc." />
+    <TextBlock Classes="muted" Text="This only reads the file. Nothing is changed." />
+    <Button Content="Choose backup folder" Command="{Binding ChooseFolderCommand}" />
+    <TextBlock Text="{Binding Folder}" IsVisible="{Binding Folder, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <ContentControl Content="{Binding Notice}" />
+    <TextBlock Classes="section" Text="Not sure this is your problem?" />
+    <TextBlock Text="Take a bug report on the phone right after a failed restore, copy it here and check it." />
+    <Button Content="Check a bug report" Command="{Binding ChooseLogCommand}" />
+    <ContentControl Content="{Binding LogNotice}" />
+  </StackPanel>
+</UserControl>

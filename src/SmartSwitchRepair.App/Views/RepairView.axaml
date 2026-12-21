@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SmartSwitchRepair.App.ViewModels"
+             x:Class="SmartSwitchRepair.App.Views.RepairView"
+             x:DataType="vm:RepairViewModel">
+  <StackPanel Spacing="12">
+    <TextBlock Classes="heading" Text="Repair" />
+    <TextBlock Classes="section" Text="New folder" Margin="0" />
+    <TextBlock Text="{Binding OutputFolder}" />
+    <Button Content="Save somewhere else" IsVisible="{Binding !IsDone}" Command="{Binding ChooseFolderCommand}" />
+    <ItemsControl ItemsSource="{Binding NewFiles}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate><TextBlock Text="{Binding}" Margin="0,0,0,4" /></DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <TextBlock IsVisible="{Binding !IsDone}"
+               Text="This will create a new folder with three files. Your original files will not be changed." />
+    <Button Content="Repair and save" Classes="accent" IsVisible="{Binding !IsDone}" Command="{Binding RepairCommand}" />
+    <ContentControl Content="{Binding Notice}" />
+    <StackPanel Spacing="4" IsVisible="{Binding Incomplete.Count}">
+      <TextBlock Classes="section" Text="Entries that were lost" />
+      <ItemsControl ItemsSource="{Binding Incomplete}" />
+      <TextBlock Text="Smart Switch will not restore the unlisted files. They are still on the drive: copy them to the phone by hand after the restore." />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

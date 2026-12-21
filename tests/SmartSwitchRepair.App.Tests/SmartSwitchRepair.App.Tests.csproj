@@ -12,5 +12,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/SmartSwitchRepair.App/SmartSwitchRepair.App.csproj" />
+    <ProjectReference Include="../SmartSwitchRepair.TestData/SmartSwitchRepair.TestData.csproj" />
   </ItemGroup>
 </Project>

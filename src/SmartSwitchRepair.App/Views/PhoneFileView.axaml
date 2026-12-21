@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SmartSwitchRepair.App.ViewModels"
+             x:Class="SmartSwitchRepair.App.Views.PhoneFileView"
+             x:DataType="vm:PhoneFileViewModel">
+  <StackPanel Spacing="12">
+    <TextBlock Classes="heading" Text="Add the phone file" />
+    <TextBlock Text="A failed restore leaves a file on the phone that the repair needs." />
+    <TextBlock Text="1. Try the restore once with this backup and let it fail." />
+    <TextBlock Text="2. Do not open Smart Switch again. It may delete the file." />
+    <TextBlock Text="3. Connect the phone to this computer by USB and allow file access." />
+    <TextBlock Text="4. In the phone's storage, open SmartSwitch, then tmp." />
+    <TextBlock Text="5. Copy SmartSwitchBackup.backup to this computer, then choose the copy here." />
+    <TextBlock Classes="muted" Text="Keep this file private: it contains account details and file names." />
+    <Button Content="Choose the phone file" Command="{Binding ChooseFileCommand}" />
+    <TextBlock Text="{Binding BackupPath}" IsVisible="{Binding BackupPath, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <ContentControl Content="{Binding Notice}" />
+  </StackPanel>
+</UserControl>

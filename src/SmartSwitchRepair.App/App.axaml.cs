@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using SmartSwitchRepair.App.ViewModels;
+using SmartSwitchRepair.App.Services;
 using SmartSwitchRepair.App.Views;
 
 namespace SmartSwitchRepair.App;
@@ -15,7 +15,10 @@ public sealed class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
-            desktop.MainWindow = new MainWindow { DataContext = new MainWindowViewModel() };
+            var window = new MainWindow();
+            var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            window.DataContext = Wizard.Create(new WindowFileDialogs(window), TimeProvider.System, home);
+            desktop.MainWindow = window;
         }
 
         base.OnFrameworkInitializationCompleted();

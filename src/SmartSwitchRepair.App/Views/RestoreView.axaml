@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SmartSwitchRepair.App.ViewModels"
+             x:Class="SmartSwitchRepair.App.Views.RestoreView"
+             x:DataType="vm:RestoreViewModel">
+  <StackPanel Spacing="12">
+    <TextBlock Classes="heading" Text="Restore" />
+    <TextBlock Text="The repaired index is ready. These steps are done by you:" />
+    <ItemsControl ItemsSource="{Binding Instructions}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate><TextBlock Text="{Binding}" Margin="0,0,0,8" /></DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+    <Button Content="Open the new folder" Command="{Binding OpenFolderCommand}" />
+    <ContentControl Content="{Binding Notice}" />
+  </StackPanel>
+</UserControl>
