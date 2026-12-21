@@ -2,19 +2,19 @@
 
 Repairs a Samsung Smart Switch backup that fails at **"decrypting"** when you restore it from a USB drive or SD card.
 
-> **Work in progress.** The repair is not implemented yet, so there is nothing to download for now.
+> **Work in progress.** The command line version works, but there is no app or download yet. The method has worked on one real backup; the current version's output has not been restored on a phone yet.
 
 ## The problem
 
 A Smart Switch backup has an index file, `SmartSwitchBackup.enc`, that lists everything in the backup. If the drive is unplugged too early, parts of that file can be left empty. Smart Switch then crashes while reading it, even though your photos and other data are still there.
 
-## What the tool will do
+## What the tool does
 
 1. **Check** whether your backup has this exact damage.
 2. **Repair** the index by cutting out the empty parts, using the decrypted copy Smart Switch leaves on the phone.
-3. **Guide** you through a normal Smart Switch restore.
+3. **Guide** you through a normal Smart Switch restore, as a short list of steps for now.
 
-It works offline, never asks for a password and never changes your original backup. It cannot fix other Smart Switch errors. The method has worked on one real backup so far.
+It works offline, never asks for a password and never changes your original backup. It cannot fix other Smart Switch errors, and it refuses when a repair would not be safe.
 
 ## Download
 
@@ -26,8 +26,18 @@ Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then run:
 
 ```
 dotnet test SmartSwitchRepair.slnx
-dotnet run --project src/SmartSwitchRepair.App
+dotnet run --project src/SmartSwitchRepair.Cli -- help
 ```
+
+## Command line
+
+```
+ssrepair check SmartSwitchBackup.enc
+ssrepair repair SmartSwitchBackup.enc SmartSwitchBackup.backup new-folder
+ssrepair scan-log bugreport.zip
+```
+
+`SmartSwitchBackup.enc` is in the backup folder on your drive. `SmartSwitchBackup.backup` is on the phone, in `SmartSwitch/tmp`, after a failed restore. Copy it before you open Smart Switch again.
 
 ## Where things are
 
