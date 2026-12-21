@@ -21,6 +21,7 @@ bugreport*
 dumpstate*
 _DUMMY_*
 /local-case/
+!*.cs
 
 .env
 .env.*
