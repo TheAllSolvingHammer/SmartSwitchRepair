@@ -7,6 +7,8 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SmartSwitchRepair.App.Tests/SmartSwitchRepair.App.Tests.csproj" />
+    <Project Path="tests/SmartSwitchRepair.Cli.Tests/SmartSwitchRepair.Cli.Tests.csproj" />
     <Project Path="tests/SmartSwitchRepair.Core.Tests/SmartSwitchRepair.Core.Tests.csproj" />
+    <Project Path="tests/SmartSwitchRepair.TestData/SmartSwitchRepair.TestData.csproj" />
   </Folder>
 </Solution>
