@@ -39,6 +39,8 @@
         <Button Grid.Column="2" Content="Back" Command="{Binding BackCommand}" />
         <Button x:Name="NextButton" Grid.Column="3" Content="Next" Classes="accent" IsVisible="{Binding HasNext}"
                 Command="{Binding NextCommand}" />
+        <Button x:Name="FinishButton" Grid.Column="3" Content="Finish" Classes="accent" IsVisible="{Binding !HasNext}"
+                Click="Finish" />
       </Grid>
     </Border>
   </Grid>

@@ -1,9 +1,12 @@
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Headless.XUnit;
+using Avalonia.Interactivity;
 using Avalonia.Media;
+using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using SmartSwitchRepair.App.Services;
 using SmartSwitchRepair.App.ViewModels;
 using SmartSwitchRepair.App.Views;
 using Xunit;
@@ -58,6 +61,40 @@ public sealed class MainWindowTests
         Dispatcher.UIThread.RunJobs();
 
         Assert.True(window.GetVisualDescendants().OfType<ScrollViewer>().First().Offset.Y > 0);
+    }
+
+    [AvaloniaFact]
+    public void Finish_appears_on_the_last_step_and_closes_the_app()
+    {
+        var first = new FakeStep(1);
+        var wizard = new MainWindowViewModel([first, new FakeStep(2)]);
+        var window = new MainWindow { DataContext = wizard };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        var finish = window.FindControl<Button>("FinishButton")!;
+        Assert.False(finish.IsVisible);
+
+        first.Finish();
+        wizard.NextCommand.Execute(null);
+        Dispatcher.UIThread.RunJobs();
+        Assert.True(finish.IsVisible);
+
+        finish.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert.False(window.IsVisible);
+    }
+
+    [AvaloniaFact]
+    public void The_title_bar_follows_the_theme()
+    {
+        var titleBar = new FakeTitleBar();
+        var window = new MainWindow { RequestedThemeVariant = ThemeVariant.Dark };
+        window.Show();
+
+        TitleBarTheme.Follow(window, titleBar);
+        Assert.True(titleBar.IsDark);
+
+        window.RequestedThemeVariant = ThemeVariant.Light;
+        Assert.False(titleBar.IsDark);
     }
 
     [AvaloniaFact]

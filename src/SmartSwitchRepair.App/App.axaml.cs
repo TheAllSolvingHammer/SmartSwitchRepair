@@ -3,6 +3,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using SmartSwitchRepair.App.Services;
 using SmartSwitchRepair.App.Views;
+using SmartSwitchRepair.Platform;
 
 namespace SmartSwitchRepair.App;
 
@@ -18,6 +19,12 @@ public sealed class App : Application
             var window = new MainWindow();
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             window.DataContext = Wizard.Create(new WindowFileDialogs(window), TimeProvider.System, home);
+
+            if (OperatingSystem.IsWindows())
+            {
+                TitleBarTheme.Follow(window, new WindowsTitleBar());
+            }
+
             desktop.MainWindow = window;
         }
 

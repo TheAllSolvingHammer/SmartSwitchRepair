@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using SmartSwitchRepair.App.ViewModels;
@@ -51,6 +52,8 @@ public sealed partial class MainWindow : Window
             Close();
         }
     }
+
+    private void Finish(object? sender, RoutedEventArgs e) => Close();
 
     private void FocusAfter(PropertyChangedEventArgs change, string property)
     {
