@@ -98,6 +98,9 @@ public sealed class MainWindowTests
     }
 
     [AvaloniaFact]
+    public void The_window_has_the_logo() => Assert.NotNull(new MainWindow().Icon);
+
+    [AvaloniaFact]
     public async Task Closing_during_work_cancels_it_first()
     {
         var step = new FakeStep(1);

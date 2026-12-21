@@ -1,3 +1,5 @@
+<img src="src/SmartSwitchRepair.App/Assets/logo.png" width="96" alt="SmartSwitchRepair logo">
+
 # SmartSwitchRepair
 
 Repairs a Samsung Smart Switch backup that fails at **"decrypting"** when you restore it from a USB drive or SD card.

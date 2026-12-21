@@ -2,6 +2,7 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <AssemblyName>SmartSwitchRepair</AssemblyName>
+    <ApplicationIcon>Assets/logo.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
   </PropertyGroup>
   <ItemGroup>
@@ -9,6 +10,9 @@
     <PackageReference Include="Avalonia.Desktop" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/logo.ico" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../SmartSwitchRepair.Core/SmartSwitchRepair.Core.csproj" />

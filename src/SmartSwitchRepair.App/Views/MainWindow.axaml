@@ -4,7 +4,7 @@
         x:Class="SmartSwitchRepair.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         x:Name="Root"
-        Title="{Binding Title}"
+        Title="{Binding Title}" Icon="/Assets/logo.ico"
         Width="860" Height="620" MinWidth="620" MinHeight="420">
   <Grid ColumnDefinitions="210,*" RowDefinitions="*,Auto">
     <Border Grid.RowSpan="2" Background="{DynamicResource SideBrush}" Padding="10,24">
