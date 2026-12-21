@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartSwitchRepair.App/SmartSwitchRepair.App.csproj" />
+    <Project Path="src/SmartSwitchRepair.Cli/SmartSwitchRepair.Cli.csproj" />
+    <Project Path="src/SmartSwitchRepair.Core/SmartSwitchRepair.Core.csproj" />
+    <Project Path="src/SmartSwitchRepair.Platform/SmartSwitchRepair.Platform.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartSwitchRepair.App.Tests/SmartSwitchRepair.App.Tests.csproj" />
+    <Project Path="tests/SmartSwitchRepair.Core.Tests/SmartSwitchRepair.Core.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../SmartSwitchRepair.Core/SmartSwitchRepair.Core.csproj" />
+  </ItemGroup>
+</Project>
