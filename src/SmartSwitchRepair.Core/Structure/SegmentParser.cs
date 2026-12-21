@@ -46,7 +46,7 @@ internal ref struct SegmentParser
         {
             return parser.ReadAll() ? parser._lists : null;
         }
-        catch (JsonException)
+        catch (Exception error) when (error is JsonException or InvalidOperationException)
         {
             return null;
         }

@@ -107,6 +107,15 @@ public sealed class IndexStructureReaderTests
         Assert.True(placedInside > 0);
     }
 
+    [Fact]
+    public void Broken_characters_in_a_category_are_not_placed()
+    {
+        var plaintext = SyntheticJson.Create(new SyntheticCategory("PHOTO", 5));
+        plaintext[plaintext.AsSpan().IndexOf("PHOTO"u8)] = 0x82;
+
+        Assert.Empty(Assert.Single(IndexStructureReader.Read(plaintext, []).Segments).Lists);
+    }
+
     private static bool IsWithin(ByteRange damage, IReadOnlyList<EntryPart> entries, int margin) =>
         entries.Count > 2 * margin
         && damage.Start >= entries[margin].Range.Start
