@@ -18,6 +18,8 @@ public static class SyntheticJson
         {
             ["Model"] = "TEST-MODEL",
             ["IsApp"] = new JsonArray([.. categories.Select(CreateCategory)]),
+            ["Settings"] = new JsonObject { ["Language"] = "en", ["Items"] = new JsonArray(1, 2, 3) },
+            ["Accounts"] = new JsonArray(new JsonObject { ["Name"] = "test", ["CategoryType"] = "PHOTO" }),
             ["Finished"] = true,
         };
 
@@ -26,16 +28,19 @@ public static class SyntheticJson
 
     private static JsonNode CreateCategory(SyntheticCategory category) => new JsonObject
     {
+        ["Status"] = "READY",
         ["Type"] = category.Type,
+        ["Name"] = $"Category {category.Type}",
         ["ViewCount"] = category.EntryCount,
         ["FileListCount"] = category.EntryCount,
         ["ListFileInfo"] = new JsonArray(
             [.. Enumerable.Range(0, category.EntryCount).Select(number => CreateEntry(category, number))]),
+        ["ListInfoFilePath"] = $"/{category.Type}/list.json",
     };
 
     private static JsonNode CreateEntry(SyntheticCategory category, int number)
     {
-        var name = number % 10 == 0 ? $"Снимка \"{number:D5}\" é.jpg" : $"file_{number:D5}.jpg";
+        var name = number % 10 == 0 ? $"Anna\u2019s \"{number:D5}\" \uD83D\uDDA4 }},{{.jpg" : $"file_{number:D5}.jpg";
         var folder = $"{category.Type}/DCIM/Camera";
 
         KeyValuePair<string, JsonNode?>[] fields =
