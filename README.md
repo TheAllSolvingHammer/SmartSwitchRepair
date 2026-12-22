@@ -4,7 +4,7 @@
 
 Repairs a Samsung Smart Switch backup that fails at **"decrypting"** when you restore it from a USB drive or SD card.
 
-> **Work in progress.** The app and the command line version work, but there is no download yet.
+> **Early version.** Tested on Windows 10 with one real backup.
 >
 > **What has been tested:** an early version repaired one real backup, and the restore on the phone worked. The current version repairs that backup almost identically, keeping two more photos, but its result has not been restored on a phone. Keep an untouched copy of your backup.
 
@@ -22,7 +22,15 @@ It works offline, never asks for a password and never changes your original back
 
 ## Download
 
-Releases will appear on this repository's **Releases** page as a zip for Windows. Unzip it and run `SmartSwitchRepair.exe`; nothing else needs to be installed.
+For 64-bit Windows 10 and 11: get the zip from this repository's **Releases** page, unzip it and run `SmartSwitchRepair.exe`. Nothing else needs to be installed. `ssrepair.exe` in the same zip is the command line version.
+
+The program is not signed, so Windows may warn about an unknown publisher. First check that your download is the original: this must show the same checksum as the Releases page.
+
+```
+Get-FileHash SmartSwitchRepair-0.1.0-win-x64.zip
+```
+
+If it does, choose **More info**, then **Run anyway**. Windows 11 may block unsigned programs completely when Smart App Control is on.
 
 ## Build it yourself
 
@@ -35,7 +43,7 @@ dotnet run --project src/SmartSwitchRepair.App
 
 ## Command line
 
-Start it with `dotnet run --project src/SmartSwitchRepair.Cli -- help`.
+Run `ssrepair.exe` from the zip, or `dotnet run --project src/SmartSwitchRepair.Cli -- help` from the source.
 
 ```
 ssrepair check SmartSwitchBackup.enc
@@ -58,6 +66,6 @@ ssrepair scan-log bugreport.zip
 
 ## License
 
-[MIT](LICENSE): free to use, change and share.
+[MIT](LICENSE): free to use, change and share. The licences of the included software are in `THIRD-PARTY-NOTICES.txt` in the zip.
 
 Not affiliated with or endorsed by Samsung.
