@@ -4,7 +4,9 @@
 
 Repairs a Samsung Smart Switch backup that fails at **"decrypting"** when you restore it from a USB drive or SD card.
 
-> **Work in progress.** The app and the command line version work, but there is no download yet. The method has worked on one real backup; the current version's output has not been restored on a phone yet.
+> **Work in progress.** The app and the command line version work, but there is no download yet.
+>
+> **What has been tested:** an early version repaired one real backup, and the restore on the phone worked. The current version repairs that backup almost identically, keeping two more photos, but its result has not been restored on a phone. Keep an untouched copy of your backup.
 
 ## The problem
 
