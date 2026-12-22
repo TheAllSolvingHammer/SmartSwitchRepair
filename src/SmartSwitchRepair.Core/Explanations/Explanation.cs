@@ -1,5 +1,6 @@
 using SmartSwitchRepair.Core.Inspection;
 using SmartSwitchRepair.Core.Logs;
+using SmartSwitchRepair.Core.Placement;
 using SmartSwitchRepair.Core.Planning;
 using SmartSwitchRepair.Core.Repair;
 
@@ -8,6 +9,31 @@ namespace SmartSwitchRepair.Core.Explanations;
 /// <summary>Turns results into plain sentences.</summary>
 public static class Explanation
 {
+    public static string Describe(IndexPlacement index) => index switch
+    {
+        IndexPlacement.Repaired => "SmartSwitchBackup.enc is an exact copy of the repaired index.",
+        IndexPlacement.Missing => "Copy the repaired SmartSwitchBackup.enc into this folder.",
+        IndexPlacement.StillDamaged =>
+            "Move the old SmartSwitchBackup.enc out of this folder, then copy the repaired one in.",
+        _ => "SmartSwitchBackup.enc is not the repaired index, or the copy is incomplete. Copy the repaired one again.",
+    };
+
+    public static string DescribeExtraFiles(IReadOnlyList<string> files) => files.Count == 0
+        ? "Smart Switch cannot pick the wrong index."
+        : $"Smart Switch may read the wrong one. Move out of this folder: {string.Join(", ", files)}. "
+            + "Renaming is not enough.";
+
+    public static string Describe(FolderPlacement folder, string? expected) => folder switch
+    {
+        FolderPlacement.Correct => "The folder names match the ones in the index.",
+        FolderPlacement.Renamed =>
+            $"Photos and videos would not be restored. The index expects this folder: {expected}",
+        FolderPlacement.TooDeep =>
+            "The names are right, but the backup must be directly on the drive, not inside another folder. "
+            + $"The index expects: {expected}",
+        _ => "The index does not name a backup folder, so this cannot be checked.",
+    };
+
     public static string Describe(PairCondition condition) => condition switch
     {
         PairCondition.Matches => "This .backup belongs to your backup.",

@@ -1,5 +1,6 @@
 using SmartSwitchRepair.Core.Explanations;
 using SmartSwitchRepair.Core.Inspection;
+using SmartSwitchRepair.Core.Placement;
 using SmartSwitchRepair.Core.Planning;
 using SmartSwitchRepair.Core.Repair;
 using Xunit;
@@ -24,6 +25,20 @@ public sealed class ExplanationTests
                 .Select(status => new FileRepairResult(status)));
 
         var sentences = results.Select(Explanation.Describe).ToList();
+
+        Assert.Equal(sentences.Count, sentences.Distinct().Count());
+    }
+
+    [Fact]
+    public void Every_result_of_the_folder_check_has_its_own_sentence()
+    {
+        List<string> sentences =
+        [
+            .. Enum.GetValues<IndexPlacement>().Select(Explanation.Describe),
+            .. Enum.GetValues<FolderPlacement>().Select(folder => Explanation.Describe(folder, "E:/backup")),
+            Explanation.DescribeExtraFiles([]),
+            Explanation.DescribeExtraFiles(["other"]),
+        ];
 
         Assert.Equal(sentences.Count, sentences.Distinct().Count());
     }
