@@ -7,6 +7,8 @@ namespace SmartSwitchRepair.TestData;
 /// <summary>Writes index JSON with made-up files.</summary>
 public static class SyntheticJson
 {
+    public const string BackupLocation = "SmartSwitchBackup2/TEST-MODEL_0001/1700000000000";
+
     private static readonly JsonSerializerOptions Options = new()
     {
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
@@ -47,7 +49,7 @@ public static class SyntheticJson
         [
             new("FileName", name),
             new("FilePath", $"/storage/emulated/0/{folder}/{name}"),
-            new("BackupFilePath", $"/mnt/media_rw/TEST-0000/SmartSwitchBackup/{folder}/{name}"),
+            new("BackupFilePath", $"/mnt/media_rw/TEST-0000/{BackupLocation}/{folder}/{name}"),
             new("Length", 1000 + number),
             new("CategoryType", category.Type),
         ];
