@@ -32,6 +32,17 @@ Get-FileHash SmartSwitchRepair-0.1.0-win-x64.zip
 
 If it does, choose **More info**, then **Run anyway**. Windows 11 may block unsigned programs completely when Smart App Control is on.
 
+## Getting help
+
+Open an [issue](https://github.com/TheAllSolvingHammer/SmartSwitchRepair/issues) with your phone model, the step that failed and the message you see. You can attach `SmartSwitchBackup.enc.report.txt` from the repair: it has only sizes, checksums and category counts.
+
+**Issues are public. Never attach these, because they contain personal data:**
+
+- the backup, or any `.enc`, `.backup` or `.expected.json` file
+- a phone bug report or log
+
+Remove names and folder paths from messages and screenshots first.
+
 ## Build it yourself
 
 Install the [.NET 10 SDK](https://dotnet.microsoft.com/download), then run:
