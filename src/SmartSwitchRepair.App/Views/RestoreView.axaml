@@ -6,12 +6,29 @@
   <StackPanel Spacing="12">
     <TextBlock Classes="heading" Text="Restore" />
     <TextBlock Text="The repaired index is ready. These steps are done by you:" />
-    <ItemsControl ItemsSource="{Binding Instructions}">
+    <ItemsControl ItemsSource="{Binding PlaceSteps}">
       <ItemsControl.ItemTemplate>
         <DataTemplate><TextBlock Text="{Binding}" Margin="0,0,0,8" /></DataTemplate>
       </ItemsControl.ItemTemplate>
     </ItemsControl>
     <Button Content="Open the new folder" Command="{Binding OpenFolderCommand}" />
-    <ContentControl Content="{Binding Notice}" />
+    <TextBlock Text="4. Check the backup folder. This only reads it." />
+    <WrapPanel>
+      <Button Content="Check the backup folder" Margin="0,0,8,8" Command="{Binding CheckFolderCommand}" />
+      <Button Content="Check another folder" Margin="0,0,0,8" Command="{Binding ChooseFolderCommand}" />
+    </WrapPanel>
+    <TextBlock Text="{Binding Folder}" IsVisible="{Binding Folder, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <TextBlock Classes="section" Margin="0" Text="{Binding Summary}" IsVisible="{Binding Summary, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <ItemsControl ItemsSource="{Binding Results}" IsVisible="{Binding Results.Count}">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+    </ItemsControl>
+    <ContentControl Content="{Binding Notice}" IsVisible="{Binding Notice, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <ItemsControl ItemsSource="{Binding PhoneSteps}">
+      <ItemsControl.ItemTemplate>
+        <DataTemplate><TextBlock Text="{Binding}" Margin="0,0,0,8" /></DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
   </StackPanel>
 </UserControl>

@@ -14,6 +14,6 @@ public static class Wizard
         var repair = new RepairViewModel(
             dialogs, check, phoneFile, new FileRepairer(new IndexRepairer()), time, outputParent);
 
-        return new MainWindowViewModel([check, phoneFile, repair, new RestoreViewModel(dialogs, repair)]);
+        return new MainWindowViewModel([check, phoneFile, repair, new RestoreViewModel(dialogs, check, repair)]);
     }
 }

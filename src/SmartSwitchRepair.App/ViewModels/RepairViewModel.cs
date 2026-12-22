@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SmartSwitchRepair.App.Services;
 using SmartSwitchRepair.Core.Explanations;
+using SmartSwitchRepair.Core.Placement;
 using SmartSwitchRepair.Core.Repair;
 
 namespace SmartSwitchRepair.App.ViewModels;
@@ -43,6 +44,8 @@ public sealed partial class RepairViewModel : StepViewModel
     [ObservableProperty]
     public partial IReadOnlyList<string> Incomplete { get; private set; } = [];
 
+    public PlacementTarget? Target { get; private set; }
+
     public IReadOnlyList<string> NewFiles { get; } =
     [
         $"{IndexName}: the repaired index",
@@ -53,6 +56,7 @@ public sealed partial class RepairViewModel : StepViewModel
     public override void Reset()
     {
         base.Reset();
+        Target = null;
         Incomplete = [];
         OutputFolder = NameNewFolder();
     }
@@ -78,20 +82,21 @@ public sealed partial class RepairViewModel : StepViewModel
             cancellation);
         var text = Explanation.Describe(result);
 
-        IsDone = result.Status == FileRepairStatus.Written;
-
-        if (!IsDone)
+        if (result.Status != FileRepairStatus.Written)
         {
             Notice = new Notice(NoticeKind.Problem, "Nothing was written", text);
             return;
         }
 
+        var index = result.Repair!.Index!;
+        Target = await Task.Run(() => PlacementTarget.From(index), CancellationToken.None);
         Incomplete =
         [
             .. result.Repair!.IncompleteCategories.Select(category =>
                 $"{category.Category}: {category.Kept} of {category.Declared} files are still listed"),
         ];
         Notice = new Notice(NoticeKind.Good, "Repaired", text);
+        IsDone = true;
     });
 
     private string NameNewFolder() => Path.Combine(

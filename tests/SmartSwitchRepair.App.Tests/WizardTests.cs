@@ -48,6 +48,55 @@ public sealed class WizardTests : IDisposable
         Assert.Equal(_repair.OutputFolder, _dialogs.Opened);
     }
 
+    [Fact]
+    public async Task The_restore_step_checks_the_backup_folder()
+    {
+        UseScenario(DamageScenario.InsideOneList);
+        var restore = await GoToRestoreAsync();
+        var index = Path.Combine(_folder, "SmartSwitchBackup.enc");
+
+        await restore.CheckFolderCommand.ExecuteAsync(null);
+        Assert.Equal(_folder, restore.Folder);
+        Assert.Equal([true, false, true], restore.Results.Select(notice => notice.IsProblem));
+        Assert.StartsWith("2 problems", restore.Summary);
+
+        File.Move(index, index + ".original");
+        File.Copy(Path.Combine(_repair.OutputFolder, "SmartSwitchBackup.enc"), index);
+        await restore.CheckFolderCommand.ExecuteAsync(null);
+        Assert.Equal([false, true, true], restore.Results.Select(notice => notice.IsProblem));
+        Assert.Contains("1700000000000", restore.Results[2].Text);
+        Assert.False(restore.IsDone);
+    }
+
+    [Fact]
+    public async Task The_folder_check_still_works_after_the_repaired_file_was_moved_in()
+    {
+        UseScenario(DamageScenario.InsideOneList);
+        var restore = await GoToRestoreAsync();
+        var index = Path.Combine(_folder, "SmartSwitchBackup.enc");
+        File.Delete(index);
+        File.Move(Path.Combine(_repair.OutputFolder, "SmartSwitchBackup.enc"), index);
+
+        await restore.CheckFolderCommand.ExecuteAsync(null);
+
+        Assert.True(restore.Results[0].IsGood);
+    }
+
+    [Fact]
+    public async Task A_missing_drive_is_reported_and_clears_old_results()
+    {
+        UseScenario(DamageScenario.InsideOneList);
+        var restore = await GoToRestoreAsync();
+        await restore.CheckFolderCommand.ExecuteAsync(null);
+        _dialogs.Folder = Path.Combine(_root, "gone");
+
+        await restore.ChooseFolderCommand.ExecuteAsync(null);
+
+        Assert.Empty(restore.Results);
+        Assert.Null(restore.Summary);
+        Assert.Equal("This folder cannot be found", restore.Notice?.Title);
+    }
+
     [Theory]
     [InlineData(DamageScenario.None, NoticeKind.Info)]
     [InlineData(DamageScenario.ReachesEnd, NoticeKind.Problem)]
@@ -142,6 +191,14 @@ public sealed class WizardTests : IDisposable
         await _phoneFile.ChooseFileCommand.ExecuteAsync(null);
         _wizard.NextCommand.Execute(null);
         Assert.Same(_repair, _wizard.Current);
+    }
+
+    private async Task<RestoreViewModel> GoToRestoreAsync()
+    {
+        await GoToRepairAsync();
+        await _repair.RepairCommand.ExecuteAsync(null);
+        _wizard.NextCommand.Execute(null);
+        return (RestoreViewModel)_wizard.Current;
     }
 
     private void UseScenario(DamageScenario scenario)

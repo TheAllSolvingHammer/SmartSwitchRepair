@@ -12,8 +12,13 @@ namespace SmartSwitchRepair.App.Views;
 public sealed partial class MainWindow : Window
 {
     private MainWindowViewModel? _wizard;
+    private Button? _lastButton;
 
-    public MainWindow() => InitializeComponent();
+    public MainWindow()
+    {
+        InitializeComponent();
+        StepContent.AddHandler(GotFocusEvent, (_, change) => _lastButton = change.Source as Button, handledEventsToo: true);
+    }
 
     protected override void OnDataContextChanged(EventArgs e)
     {
@@ -80,9 +85,11 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        var target = NextButton.IsEffectivelyEnabled && NextButton.IsVisible
-            ? NextButton
-            : StepContent.GetVisualDescendants().OfType<Button>().FirstOrDefault(button => button.IsEffectivelyEnabled);
+        var buttons = StepContent.GetVisualDescendants().OfType<Button>().Where(button => button.IsEffectivelyEnabled);
+
+        var target = NextButton.IsEffectivelyEnabled && NextButton.IsVisible ? NextButton
+            : _wizard is { HasNext: false } ? buttons.FirstOrDefault(button => button == _lastButton) ?? buttons.FirstOrDefault()
+            : buttons.FirstOrDefault();
 
         target?.Focus(NavigationMethod.Tab);
     }
