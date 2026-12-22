@@ -7,6 +7,8 @@ $root = Join-Path $PSScriptRoot '..'
 $assets = [IO.File]::ReadAllText((Resolve-Path (Join-Path $root 'src\SmartSwitchRepair.App\obj\project.assets.json'))) | ConvertFrom-Json
 $mit = [IO.File]::ReadAllText((Resolve-Path (Join-Path $root 'LICENSE')))
 $notices = [ordered]@{}
+$extraFiles = New-Object Collections.ArrayList
+$extraFiles.AddRange(@(Get-ChildItem (Join-Path $PSScriptRoot 'notices') -File))
 
 function Get-PackageFolder([string]$path) {
     foreach ($folder in $assets.packageFolders.PSObject.Properties.Name) {
@@ -26,6 +28,11 @@ function Add-Notice([string]$name, [string]$text) {
 function Add-Package([string]$name, [string]$path) {
     $folder = Get-PackageFolder $path
     $files = @(Get-ChildItem $folder -File | Where-Object Name -Match 'licen[sc]e|notice')
+
+    foreach ($file in @($extraFiles | Where-Object BaseName -EQ $name.Replace(' ', '-'))) {
+        Add-Notice $name ([IO.File]::ReadAllText($file.FullName))
+        $extraFiles.Remove($file)
+    }
 
     foreach ($file in $files) {
         Add-Notice $name ([IO.File]::ReadAllText($file.FullName))
@@ -57,6 +64,8 @@ foreach ($package in $target.PSObject.Properties) {
 $runtime = $assets.project.frameworks.'net10.0'.downloadDependencies | Where-Object name -EQ 'Microsoft.NETCore.App.Runtime.win-x64'
 $runtimeVersion = $runtime.version.Trim('[', ']').Split(',')[0]
 Add-Package ".NET runtime $runtimeVersion" "$($runtime.name.ToLowerInvariant())/$runtimeVersion"
+
+if ($extraFiles.Count -gt 0) { throw "No bundled package matches: $($extraFiles.Name -join ', ')" }
 
 $line = '=' * 78
 $sections = foreach ($text in $notices.Keys) { "$line`n$($notices[$text] -join "`n")`n$line`n`n$text`n" }
