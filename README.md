@@ -16,7 +16,7 @@ A Smart Switch backup has an index file, `SmartSwitchBackup.enc`, that lists eve
 
 1. **Check** whether your backup has this exact damage.
 2. **Repair** the index by cutting out the empty parts, using the decrypted copy Smart Switch leaves on the phone.
-3. **Guide** you through a normal Smart Switch restore, as a short list of steps for now.
+3. **Guide** you through a normal Smart Switch restore, and check that the repaired file and the backup folder are in the right place.
 
 It works offline, never asks for a password and never changes your original backup. It cannot fix other Smart Switch errors, and it refuses when a repair would not be safe.
 
