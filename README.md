@@ -12,6 +12,21 @@ Repairs a Samsung Smart Switch backup that fails at **"decrypting"** when you re
 
 A Smart Switch backup has an index file, `SmartSwitchBackup.enc`, that lists everything in the backup. If the drive is unplugged too early, parts of that file can be left empty. Smart Switch then crashes while reading it, even though your photos and other data are still there.
 
+## Is this your error?
+
+**On the phone:** restoring from external storage stops at "decrypting". Smart Switch freezes, shows "not responding" or closes by itself, every time. Reinstalling it, clearing its data, using another version or resetting the phone does not help.
+
+**In a phone bug report:** Smart Switch (`com.sec.android.easyMover`) crashes with these lines. The column number is different for every backup.
+
+```
+[SSM]JsonUtil: readJSONObject : exception - android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 1234567
+[SSM]MainApp: FATAL EXCEPTION: setConditionThread : exception - java.lang.IllegalStateException: Expected END_ARRAY but was END_OBJECT
+```
+
+You do not need a bug report to find out: the tool's check only reads `SmartSwitchBackup.enc`.
+
+**A different problem:** "There was a problem authenticating your Samsung account. Try again later" is about the account, not this damage. Try again later.
+
 ## What the tool does
 
 1. **Check** whether your backup has this exact damage.
